@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz día de la amistad, Issabella 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Verdana', sans-serif;
+    background: linear-gradient(135deg, #a0e9fd, #fcb9b2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+}
+
+.container{
+    text-align:center;
+    padding:30px;
+    width:90%;
+    max-width:500px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+button{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff7eb9;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    margin-bottom:20px;
+}
+
+button:hover{
+    transform: scale(1.1);
+}
+
+h1{
+    color:#ff3cac;
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.gif{
+    width:170px;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.message{
+    font-size:16px;
+    line-height:1.6;
+    color:#333;
+    white-space:pre-wrap;
+    opacity:0;
+    transition: opacity 1s;
+}
+
+.corazon{
+    position:absolute;
+    font-size:22px;
+    animation: caer 5s linear infinite;
+}
+
+@keyframes caer{
+    0%{transform:translateY(-120px);}
+    100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="inicio">
+    <button id="boton">Haz clic aquí Issabella 💖</button>
+    <div class="card" id="carta" style="display:none;">
+        <h1>Feliz día de la amistad, Issa💗</h1>
+        <!-- GIF animado amistoso / alegre -->
+        <img class="gif" src="https://media.tenor.com/o55lyn5GELAAAAAM/besos-kisses.gif" alt="GIF amistoso cute">
+        <p class="message" id="mensaje"></p>
+    </div>
+</div>
+
+<script>
+// Mensaje largo y emotivo para Issabella
+const texto = `Issa…  
+
+Desde la secundaria, tu alegría y tu energía positiva han iluminado todos los días. Eres una amiga increíble, siempre amigable, divertida y dispuesta a apoyar a los demás.  
+
+Cada momento contigo es memorable: tus risas contagiosas, tus ocurrencias y tu cariño hacen que todos a tu alrededor se sientan felices y especiales. Me siento muy afortunada de haberte conocido y de poder compartir tantas experiencias contigo.  
+
+Gracias por ser como eres, por tu amistad sincera y por llenar la vida de quienes te rodean de buena energía. Siempre deseo verte feliz, creciendo y logrando todo lo que sueñas. ¡Eres única y muy especial! 💕`;
+
+let i = 0;
+
+// Función máquina de escribir
+function escribir(){
+    const mensaje = document.getElementById("mensaje");
+    if(i < texto.length){
+        mensaje.textContent += texto.charAt(i);
+        i++;
+        setTimeout(escribir, 30);
+    }
+}
+
+// Botón inicial
+document.getElementById("boton").addEventListener("click", function(){
+    document.getElementById("boton").style.display="none";
+    const carta = document.getElementById("carta");
+    carta.style.display="block";
+    setTimeout(()=>{ carta.querySelector('.message').style.opacity=1; }, 100);
+    escribir();
+});
+
+// Corazones cayendo suavemente
+function crearCorazon(){
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "💖";
+    corazon.style.left = Math.random()*100 + "vw";
+    corazon.style.fontSize = Math.random()*25 + 15 + "px";
+    document.body.appendChild(corazon);
+    setTimeout(()=>{ corazon.remove(); }, 5000);
+}
+setInterval(crearCorazon, 400);
+</script>
+
+</body>
+</html>
